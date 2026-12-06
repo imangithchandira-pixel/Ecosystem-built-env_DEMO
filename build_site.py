@@ -4,6 +4,7 @@ Run:  python build_site.py
 Images live in site/assets/img (extracted at native resolution from the forum PDF).
 Gallery rows are capped so no image is ever shown wider than its source pixels.
 """
+import hashlib
 from html import escape as e
 from pathlib import Path
 from PIL import Image
@@ -20,8 +21,8 @@ def size(f):
 
 
 def asset_v(name):
-    """Cache-busting version from the file's modification time."""
-    return int((ROOT / "assets" / name).stat().st_mtime)
+    """Cache-busting version from the file's content, so rebuilds are reproducible."""
+    return hashlib.sha1((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
 
 
 def badge(n):
