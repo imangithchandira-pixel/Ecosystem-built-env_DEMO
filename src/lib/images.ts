@@ -13,9 +13,8 @@ export function img(name: string): ImageMetadata {
 export const YEAR = '2026';
 export const pad2 = (n: number) => String(n).padStart(2, '0');
 
-/** true = Pantone-green recolour of the badges; false = original PDF colours. */
-export const GREEN_BADGES = false;
-export const badgeName = (n: number) => `badges/badge-${pad2(n)}${GREEN_BADGES ? '-green' : ''}.png`;
+/** The nine fundamental badges, in their original colours. */
+export const badgeName = (n: number) => `badges/badge-${pad2(n)}.png`;
 
 /** Drawings on white: multiply-blended so they sit directly on the paper colour. */
 export const ON_WHITE = new Set([
