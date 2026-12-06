@@ -5,6 +5,7 @@ Images live in site/assets/img (extracted at native resolution from the forum PD
 Gallery rows are capped so no image is ever shown wider than its source pixels.
 """
 import hashlib
+import re
 from html import escape as e
 from pathlib import Path
 from PIL import Image
@@ -208,6 +209,10 @@ def head(title, desc):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#154734">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eco-Sensitive Built Environment — Sri Lanka">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
 <link rel="icon" type="image/png" href="{badge(5)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -567,8 +572,34 @@ def page_toolkit():
                 "Implementation plan, framework process, standard documents and design approach.") + body + FOOT
 
 
+def root_relative(html):
+    """The 404 page is served at any missing path (e.g. /a/b), so its links must start at the site root."""
+    html = re.sub(r'((?:src|href|data-full)=")(?!https?:|#|/|mailto:)', r"\1/", html)
+    html = re.sub(r'(srcset="[^"]*")', lambda m: re.sub(r'(^srcset="|, )(?=assets/)', r"\1/", m.group(1)), html)
+    return html.replace('href="/index.html"', 'href="/"')
+
+
+def page_404():
+    picks = [F[0], F[4], F[8]]
+    body = f"""{masthead("")}
+<main id="content">
+<section class="statement"><div class="wrap">
+<h1>Page <b>not found</b></h1>
+<p>This page has moved or never existed. Start again from the index, or visit one of the fundamentals.</p>
+</div></section>
+<section class="wrap others" style="padding-top:0"><h2 class="label">Fundamentals</h2>
+<ul class="grid" style="padding-bottom:0">{"".join(card(o["cover"], f"Fundamental {o['n']:02d}", o["t"], o["url"], "fundamentals") for o in picks)}</ul>
+<nav class="pager" aria-label="Back"><a href="index.html">&larr; Back to the index</a></nav>
+</section>
+</main>
+"""
+    return root_relative(head("Page not found — Eco-Sensitive Built Environment",
+                              "This page could not be found.") + body + FOOT)
+
+
 def main():
-    out = {"index.html": page_home(), "framework.html": page_framework(), "toolkit.html": page_toolkit()}
+    out = {"index.html": page_home(), "framework.html": page_framework(), "toolkit.html": page_toolkit(),
+           "404.html": page_404()}
     for f in F:
         out[f["url"]] = page_fundamental(f)
     for name, html in out.items():
