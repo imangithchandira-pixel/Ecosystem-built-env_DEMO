@@ -60,17 +60,35 @@ This rewrites the HTML in `site/` and creates any missing responsive image copie
 python -m http.server 8765 --directory site
 ```
 
-Then open <http://localhost:8765>. The `site/` folder is fully static, so it can be hosted as-is (for example on GitHub Pages).
+Then open <http://localhost:8765>. The `site/` folder is fully static, so it can be hosted as-is.
+
+## Deploy on Vercel
+
+The repo is ready for Vercel. `vercel.json` tells Vercel to serve the committed `site/` folder, with no install or build step.
+
+1. In Vercel, choose **Add New → Project** and import this GitHub repository.
+2. Leave **Framework Preset** as **Other** and **Root Directory** as `./`. `vercel.json` already sets the output directory to `site`, with no install or build command.
+3. Click **Deploy**. Every push to `main` deploys to production, and every pull request gets a preview URL.
+
+Vercel does not run Python. After you edit content, run `python build_site.py` locally and commit the regenerated `site/` files with your change.
+
+`vercel.json` also sets:
+
+- **Security headers** on every page, including a Content Security Policy that allows only this site and Google Fonts. Add any new third-party script, font or embed there, or the browser will block it.
+- **Caching:** `style.css` and `site.js` are cached for a year, because their URLs change whenever their contents change. Images are cached for a week.
+- **404:** `site/404.html` is served for any missing path.
 
 ## Structure
 
 ```text
 build_site.py            # content + page generator
+vercel.json              # Vercel hosting: output dir, headers, caching
 site/
 ├── index.html           # generated pages
 ├── framework.html
 ├── toolkit.html
 ├── fundamental-0N.html
+├── 404.html             # served for missing paths
 └── assets/
     ├── style.css        # layout, palette, responsive rules
     ├── site.js          # index filters + lightbox
