@@ -2,7 +2,7 @@
 
 A fast static website for **A Framework for an Eco-Sensitive Built Environment in Sri Lanka**: nine fundamentals and their principles for architects and allied professionals, by the Wildlife and Nature Protection Society (WNPS), the Sri Lanka Institute of Architects (SLIA) and Neem Team.
 
-The layout follows the language of [franklinazzi.fr](https://franklinazzi.fr/) — a giant spaced uppercase masthead, category tabs, a 3-column image index and quiet project pages — in a green theme built from Pantone shades.
+The design is simple and image-led — a large spaced uppercase masthead, category tabs, a 3-column image index and quiet detail pages — in a green theme built from Pantone shades.
 
 ![Home page](docs/screenshots/desktop-home.jpg)
 
