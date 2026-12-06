@@ -1,0 +1,92 @@
+{
+  "number": 1,
+  "title": "Right to Life, Nourishment and Procreation",
+  "short": "Right to life",
+  "description": "Architecture must recognize that all living beings possess an inherent right to exist, feed, reproduce, and sustain their populations. Built interventions should not threaten these fundamental life processes.",
+  "principles": [
+    "Protect natural resources",
+    "Host wildlife, ecosystems and plant life"
+  ],
+  "cover": "f01-birds-palace.jpg",
+  "lead": [
+    {
+      "image": "f01-birds-palace.jpg",
+      "caption": "“The Birds’ Palace” by Studio Ossidiana, Vondelpark, Amsterdam"
+    }
+  ],
+  "blocks": [
+    {
+      "heading": "Room to nest",
+      "text": "Nooks, ledges and cavities in buildings give birds safe places to nest and raise their young.",
+      "rows": [
+        [
+          {
+            "image": "f01-nest.jpg",
+            "caption": "A nest settled into a building ledge"
+          },
+          {
+            "image": "f01-bird-nest.jpg",
+            "caption": "Feeding the young"
+          },
+          {
+            "image": "f01-swift-brick.jpg",
+            "caption": "A nesting cavity built into a brick wall"
+          }
+        ]
+      ]
+    },
+    {
+      "heading": "The Birds’ Palace",
+      "text": "“The Birds’ Palace” is a floating, modern sculpture/installation by Studio Ossidiana designed as an “island” for both birds and people. It was previously featured in the Vondelpark in Amsterdam and featured in the KadS 2021 Art in the Schinkel exhibition there.",
+      "rows": [
+        [
+          {
+            "image": "f01-birds-palace-drawing.jpg",
+            "caption": "Drawing of the installation"
+          },
+          {
+            "image": "f01-palace-detail-1.jpg",
+            "caption": "Perches and feeders"
+          },
+          {
+            "image": "f01-palace-detail-2.jpg",
+            "caption": "Stacked bird platforms"
+          },
+          {
+            "image": "f01-palace-detail-3.jpg",
+            "caption": "Perforated nesting tower"
+          }
+        ]
+      ]
+    },
+    {
+      "heading": "Protecting natural resources",
+      "text": "Materials already in circulation can be put back to work instead of drawing on new resources.",
+      "rows": [
+        [
+          {
+            "image": "f01-bottles.jpg",
+            "caption": "Glass bottles collected for reuse"
+          },
+          {
+            "image": "f01-bottle-wall.jpg",
+            "caption": "A wall built from reclaimed bottles"
+          }
+        ],
+        [
+          {
+            "image": "f01-plastering.jpg",
+            "caption": "Finishing a wall by hand"
+          },
+          {
+            "image": "f01-painting-wall.jpg",
+            "caption": "Applying the final wall finish"
+          }
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    "“The Birds’ Palace”, Studio Ossidiana — KadS 2021 Art in the Schinkel, Amsterdam."
+  ]
+}

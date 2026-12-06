@@ -1,0 +1,23 @@
+{
+  "number": 4,
+  "title": "Understanding Diverse Ecosystems",
+  "short": "Understanding ecosystems",
+  "description": "Ethical architecture requires knowledge, humility, and continuous learning about natural systems.",
+  "principles": [
+    "Take part in inter-disciplinary understanding of ecosystems",
+    "Create awareness",
+    "Promote eco-centric values"
+  ],
+  "cover": "f04-field-visit.jpg",
+  "lead": [
+    {
+      "image": "f04-wetland-walk.jpg",
+      "caption": "A boardwalk through a wetland"
+    },
+    {
+      "image": "f04-field-visit.jpg",
+      "caption": "Learning together in the field"
+    }
+  ],
+  "blocks": []
+}

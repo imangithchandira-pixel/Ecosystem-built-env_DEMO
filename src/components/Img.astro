@@ -1,0 +1,48 @@
+---
+// <picture>: AVIF for modern browsers, JPEG/PNG fallback, at several widths.
+// `full` adds data-full (the untouched original) for the lightbox.
+import { getImage } from 'astro:assets';
+import { img, widthsFor, ON_WHITE, AVIF_QUALITY, JPEG_QUALITY } from '../lib/images';
+
+interface Props {
+  name: string;
+  alt: string;
+  sizes: string;
+  lazy?: boolean;
+  priority?: boolean;
+  full?: boolean;
+  /** Multiply-blend drawings on white onto the page colour (off for index cards). */
+  blend?: boolean;
+  class?: string;
+  style?: string;
+}
+const { name, alt, sizes, lazy = true, priority = false, full = false, blend = true, class: cls, style } = Astro.props;
+const meta = img(name);
+const widths = widthsFor(meta);
+const fallbackFormat = meta.format === 'png' ? 'png' : 'jpg';
+const smaller = widths.slice(0, -1);
+const [avif, fallback] = await Promise.all([
+  getImage({ src: meta, format: 'avif', widths, quality: AVIF_QUALITY }),
+  smaller.length ? getImage({ src: meta, format: fallbackFormat, widths: smaller, quality: JPEG_QUALITY }) : null,
+]);
+// Fallback (older browsers): resized copies, with the untouched original as the largest size.
+const fallbackSrcset = [...(fallback?.srcSet.values.map((v) => `${v.url} ${v.descriptor}`) ?? []), `${meta.src} ${meta.width}w`].join(', ');
+const classes = [cls, blend && ON_WHITE.has(name) && 'on-white'].filter(Boolean).join(' ') || undefined;
+---
+<picture>
+  <source type="image/avif" srcset={avif.srcSet.attribute} sizes={sizes} />
+  <img
+    class={classes}
+    src={meta.src}
+    srcset={fallbackSrcset}
+    sizes={sizes}
+    width={meta.width}
+    height={meta.height}
+    alt={alt}
+    style={style}
+    decoding="async"
+    loading={lazy && !priority ? 'lazy' : undefined}
+    fetchpriority={priority ? 'high' : undefined}
+    data-full={full ? meta.src : undefined}
+  />
+</picture>

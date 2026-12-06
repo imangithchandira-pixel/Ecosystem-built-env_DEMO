@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Row from '../components/Row.astro';
+import Fig from '../components/Fig.astro';
+import Img from '../components/Img.astro';
+import { getFundamentals, fundamentalUrl } from '../lib/fundamentals';
+import { badgeName, pad2 } from '../lib/images';
+
+const F = await getFundamentals();
+const left = ['Ecosystem', 'Food chain', 'Biosphere', 'Endemic species', 'Fauna & flora', 'Co-existence', 'Endangered species'];
+const right = ['Wildlife corridors', 'Natural balance', 'Biodiversity', 'Native species', 'Rewilding', 'Interconnectivity', 'Habitat restoration'];
+---
+<Base title="The Framework — Eco-Sensitive Built Environment"
+  description="How the framework for an eco-sensitive built environment in Sri Lanka came together." current="framework" shareImage="display-panel.jpg">
+  <main id="content">
+    <section class="feature"><div class="wrap">
+      <div class="meta"><span>The framework</span><span>WNPS · SLIA · Neem Team</span></div>
+      <h1 class="title">An <span class="nowrap">eco-sensitive</span> built environment</h1>
+      <p class="lede">A framework for architects and allied professionals in Sri Lanka, developed by the Wildlife and Nature Protection Society, the Sri Lanka Institute of Architects and Neem Team.</p>
+    </div></section>
+
+    <div class="wrap">
+      <section class="split" id="cup">
+        <div><p class="quote" style="text-align:left;padding:0">Empty <b>the cup</b></p>
+          <p class="prose" style="margin-top:22px">Sustainability has become a crowded word. Before we build, we set aside what we think we already know — and start again from the living systems around us.</p></div>
+        <Fig image="sustainability-wordcloud.jpg" caption="The vocabulary of sustainability" sizes="(max-width:720px) 100vw, 50vw" />
+      </section>
+
+      <section id="why" style="border-top:1px solid var(--line);padding:clamp(36px,5vw,72px) 0">
+        <p class="quote" style="padding-top:0"><b>Desperate, helpless moments</b> where communities lose everything…</p>
+        <div class="globe">
+          <ul>{left.map((x) => <li>{x}</li>)}</ul>
+          <figure><Img name="ecosystem-globe.jpg" alt="An illustrated world of forest, river, mountains and sea" sizes="(max-width:720px) 100vw, 40vw" full /></figure>
+          <ul>{right.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </section>
+
+      <section class="block" id="process">
+        <div class="block-head"><h2>Developing the framework</h2><p>The fundamentals and their principles were worked out together, session by session, by the three partner organisations.</p></div>
+        <Row items={[{ image: 'team-workshop.jpg', caption: 'A working session of the framework team' }]} />
+      </section>
+
+      <section class="block" id="guidebook">
+        <div class="block-head"><h2>Presenting the guidebook</h2><p>The guidebook was presented to the Minister of Housing, Construction and Water Supply, Dr. Susil Ranasinghe.</p></div>
+        <Row items={[{ image: 'guidebook-presentation.jpg', caption: 'Presenting the guidebook — Minister of Housing, Construction and Water Supply, Dr. Susil Ranasinghe' }]} />
+      </section>
+
+      <section class="block" id="forum">
+        <div class="block-head"><h2>Display panel &amp; public forum</h2><p>The nine fundamentals were shared on a display panel and discussed in an open public forum.</p></div>
+        <Row items={[{ image: 'display-panel.jpg', caption: 'Display panel' }]} />
+        <Row items={[{ image: 'forum-1.jpg', caption: 'Public forum' }, { image: 'forum-2.jpg', caption: 'Public forum' }]} />
+        <Row items={[{ image: 'forum-3.jpg', caption: 'Public forum' }, { image: 'forum-4.jpg', caption: 'Public forum — Fundamental 01' }]} />
+      </section>
+
+      <section class="cols" style="margin-top:clamp(30px,4vw,60px)">
+        <div><h2 class="label"><span class="n">09</span>Fundamentals</h2>
+          <p style="margin:.6em 0 0;max-width:26ch">Select a fundamental to read its principles and see it in practice.</p></div>
+        <ul class="badges">
+          {F.map((f) => (
+            <li><a href={fundamentalUrl(f.number)}>
+              <Img name={badgeName(f.number)} alt="" sizes="100px" />
+              <div><small>Fundamental {pad2(f.number)}</small><span>{f.title}</span></div>
+            </a></li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </main>
+</Base>

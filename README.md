@@ -1,6 +1,6 @@
 # Eco-Sensitive Built Environment — Sri Lanka
 
-A static website for **A Framework for an Eco-Sensitive Built Environment in Sri Lanka**: nine fundamentals and their principles for architects and allied professionals, by the Wildlife and Nature Protection Society (WNPS), the Sri Lanka Institute of Architects (SLIA) and Neem Team.
+A fast static website for **A Framework for an Eco-Sensitive Built Environment in Sri Lanka**: nine fundamentals and their principles for architects and allied professionals, by the Wildlife and Nature Protection Society (WNPS), the Sri Lanka Institute of Architects (SLIA) and Neem Team.
 
 The design is simple and image-led — a large spaced uppercase masthead, category tabs, a 3-column image index and quiet detail pages — in a green theme built from Pantone shades.
 
@@ -10,7 +10,7 @@ The design is simple and image-led — a large spaced uppercase masthead, catego
 
 | Page | What it holds |
 |---|---|
-| `index.html` | Framework statement, partner logos, filterable image index (Selection · Fundamentals · Framework · Toolkit) |
+| `/` (index) | Framework statement, partner logos, filterable image index (Selection · Fundamentals · Framework · Toolkit) |
 | `fundamental-01.html` … `fundamental-09.html` | One page per fundamental: badge, statement, principles, captioned galleries, "In practice" note, links to the other fundamentals |
 | `framework.html` | Empty the cup, why it matters, how the framework was developed, the guidebook, display panel and public forum, the nine badges |
 | `toolkit.html` | Implementation tasks and dates, the framework process, standard documents, design approach, way forward |
@@ -37,66 +37,64 @@ Hex values are screen approximations of the Pantone references.
 
 ## Images
 
-All photographs and drawings were extracted from the forum presentation at their **native embedded resolution** (no re-compression). Galleries are laid out so no image is ever shown wider than its source pixels, and every image opens full-size in a lightbox (arrow keys or swipe to move, Esc or swipe down to close).
+All photographs and drawings were extracted from the forum presentation at their **native embedded resolution**. Galleries are laid out so no image is ever shown wider than its source pixels, and every image opens full-size in a lightbox (arrow keys or swipe to move, Esc or swipe down to close). The lightbox always shows the untouched original.
 
-Phones and tablets get lighter copies through `srcset` (480 / 800 / 1200 px, in `site/assets/img/w/`); the originals stay the largest candidate and are what the lightbox shows.
+At build time Astro makes **AVIF** copies at 480 / 800 / 1200 px and at full size, so browsers download the smallest file that is sharp on their screen. Older browsers get resized JPEG/PNG copies instead. Compared with the previous JPEG-only site, pages are about a third lighter.
 
-The nine badges are the originals from the presentation. Pantone-green recolours are kept alongside them (`site/assets/img/badges/*-green.png`); set `GREEN_BADGES = True` in `build_site.py` to use them.
+The nine badges are the originals from the presentation. Pantone-green recolours are kept alongside them (`src/assets/img/badges/*-green.png`); set `GREEN_BADGES = true` in `src/lib/images.ts` to use them.
 
-## Build
+## Built with Astro
 
-The pages are generated from the content in `build_site.py` (Python 3 + Pillow):
+The site is built with [Astro](https://astro.build). It is a static site: the browser gets plain HTML and CSS, plus one small script for the index filters and the lightbox. The Archivo font is served from this site, not from Google Fonts.
 
-```bash
-pip install pillow
-python build_site.py
-```
-
-This rewrites the HTML in `site/` and creates any missing responsive image copies. Edit text, captions or gallery groupings in `build_site.py`, not in the generated HTML.
-
-## Preview
+Requires Node.js 22.23.4 or newer.
 
 ```bash
-python -m http.server 8765 --directory site
+npm install
+npm run dev       # live preview at http://localhost:4321
+npm run build     # builds the site into dist/
+npm run preview   # serves the built dist/ folder
 ```
 
-Then open <http://localhost:8765>. The `site/` folder is fully static, so it can be hosted as-is.
+### Editing content
+
+| To change | Edit |
+|---|---|
+| A fundamental's text, principles, captions or galleries | `src/content/fundamentals/NN-*.json` (one file per fundamental) |
+| The home, framework, toolkit or 404 page | `src/pages/*.astro` |
+| Colours, type, layout | `src/styles/global.css` |
+| Add an image | Put it in `src/assets/img/` and use its file name in the JSON or page |
+
+Each gallery row in a fundamental's JSON (`blocks[].rows`) is one line of images shown at equal height. A missing image or a mistyped field stops the build with an error that names it, so a broken page is never deployed.
 
 ## Deploy on Vercel
 
-The repo is ready for Vercel. `vercel.json` tells Vercel to serve the committed `site/` folder, with no install or build step.
+The site is deployed on Vercel at <https://ecosystem-built-env-demo.vercel.app>. Every push to `main` builds and deploys to production, and every pull request gets its own preview URL.
 
-1. In Vercel, choose **Add New → Project** and import this GitHub repository.
-2. Leave **Framework Preset** as **Other** and **Root Directory** as `./`. `vercel.json` already sets the output directory to `site`, with no install or build command.
-3. Click **Deploy**. Every push to `main` deploys to production, and every pull request gets a preview URL.
+`vercel.json` sets the framework (Astro), the build command (`npm run build`) and the output folder (`dist`). It also sets:
 
-Vercel does not run Python. After you edit content, run `python build_site.py` locally and commit the regenerated `site/` files with your change.
+- **Security headers** on every page, including a Content Security Policy that only allows files from this site. Add any new third-party script, font or embed there, or the browser will block it.
+- **Caching:** everything in `/_astro/` (CSS, JavaScript, fonts, images) has a content hash in its file name, so it is cached for a year.
 
-`vercel.json` also sets:
-
-- **Security headers** on every page, including a Content Security Policy that allows only this site and Google Fonts. Add any new third-party script, font or embed there, or the browser will block it.
-- **Caching:** `style.css` and `site.js` are cached for a year, because their URLs change whenever their contents change. Images are cached for a week.
-- **404:** `site/404.html` is served for any missing path.
+`src/pages/404.astro` is served for any missing path.
 
 ## Structure
 
 ```text
-build_site.py            # content + page generator
-vercel.json              # Vercel hosting: output dir, headers, caching
-site/
-├── index.html           # generated pages
-├── framework.html
-├── toolkit.html
-├── fundamental-0N.html
-├── 404.html             # served for missing paths
-└── assets/
-    ├── style.css        # layout, palette, responsive rules
-    ├── site.js          # index filters + lightbox
-    └── img/
-        ├── *.jpg|png    # images at native PDF resolution
-        ├── badges/      # nine badges (original + green)
-        └── w/           # 480/800/1200 px copies for smaller screens
-docs/screenshots/        # screenshots used in this README
+astro.config.mjs          # Astro settings (keeps the .html page URLs, link prefetching)
+vercel.json               # Vercel: build, output folder, headers, caching
+public/favicon.png
+src/
+├── content/fundamentals/ # one JSON file per fundamental
+├── content.config.ts     # the shape of those JSON files (checked at build time)
+├── pages/                # index, framework, toolkit, fundamental-[n], 404
+├── layouts/Base.astro    # <head>, masthead, footer, font, script
+├── components/           # Img (AVIF + fallback), Fig, Row (justified gallery), Card, Masthead
+├── lib/                  # image lookup and settings, fundamentals loader
+├── styles/global.css     # palette, layout, responsive rules
+├── scripts/site.js       # index filters + lightbox
+└── assets/img/           # images at native PDF resolution, badges/
+docs/screenshots/         # screenshots used in this README
 ```
 
 ## Credits

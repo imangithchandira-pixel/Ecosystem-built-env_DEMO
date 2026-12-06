@@ -1,0 +1,64 @@
+{
+  "number": 7,
+  "title": "Minimal Impact",
+  "short": "Minimal impact",
+  "description": "Restraint and humility are essential to ethical architectural practice.",
+  "principles": [
+    "Touch the earth lightly",
+    "Be mindful of cascading impacts",
+    "Build small",
+    "Retrofit green infrastructure"
+  ],
+  "cover": "f07-stilt-house-1.jpg",
+  "lead": [
+    {
+      "image": "f07-stilt-house-1.jpg",
+      "caption": "Lifted on posts above the slope"
+    },
+    {
+      "image": "f07-stilt-house-2.jpg",
+      "caption": "Touching the ground only where it must"
+    }
+  ],
+  "blocks": [
+    {
+      "heading": "Retrofitting green infrastructure",
+      "text": "Working with water and stone so that wildlife returns.",
+      "rows": [
+        [
+          {
+            "image": "f07-gabion-stream.jpg",
+            "caption": "A stone-gabion stream edge"
+          },
+          {
+            "image": "f07-deer-pond.jpg",
+            "caption": "Wildlife at the water’s edge"
+          }
+        ]
+      ]
+    }
+  ],
+  "cascade": [
+    {
+      "stage": "Initial action (construction)",
+      "text": "<mark>Land clearing for a new building</mark> removes trees and vegetation."
+    },
+    {
+      "stage": "Primary impact",
+      "text": "Soil exposure leads to immediate <mark>erosion</mark>."
+    },
+    {
+      "stage": "Secondary impact (cascading)",
+      "text": "Runoff carries this exposed soil (sediment) into nearby streams, causing <mark>water pollution</mark> and increasing water turbidity."
+    },
+    {
+      "stage": "Tertiary impact (cascading)",
+      "text": "<mark>Reduced sunlight penetration</mark> due to murky water kills aquatic plants, <mark>reducing oxygen levels</mark>, which leads to the death of fish species, <mark>destroying the local aquatic ecosystem</mark>."
+    },
+    {
+      "stage": "Long-term impact (cascading)",
+      "text": "The loss of vegetation <mark>destabilizes the surrounding hillside</mark>, causing a <mark>landslide</mark> years later during heavy rain, altering the landscape permanently."
+    }
+  ],
+  "practice": "Lifting buildings on posts avoids much of this cascade."
+}

@@ -1,0 +1,18 @@
+{
+  "number": 6,
+  "title": "Net Positive Outcome",
+  "short": "Net positive",
+  "description": "Architecture must aspire to leave the environment better than it was before intervention.",
+  "principles": [
+    "Weigh positive and negative impacts",
+    "Provide overall positive outcomes"
+  ],
+  "cover": "f06-bee-brick.jpg",
+  "lead": [
+    {
+      "image": "f06-bee-brick.jpg",
+      "caption": "A bee brick set into a garden wall among flowering plants"
+    }
+  ],
+  "blocks": []
+}
