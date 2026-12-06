@@ -5,3 +5,6 @@ __pycache__/
 # Source material — kept locally, not published
 Forum PPT _Version 04.pdf
 Nine Fundamentals for an Eco-Sensitive Built Environment.html
+
+# Vercel CLI link (vercel link / vercel build)
+.vercel/
