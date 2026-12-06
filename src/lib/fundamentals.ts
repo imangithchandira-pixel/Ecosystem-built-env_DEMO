@@ -12,4 +12,4 @@ export async function getFundamentals(): Promise<Fundamental[]> {
   return all;
 }
 
-export const fundamentalUrl = (n: number) => `/fundamental-${pad2(n)}.html`;
+export const fundamentalUrl = (n: number) => `/fundamental-${pad2(n)}`;

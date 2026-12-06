@@ -12,15 +12,15 @@ const fc = (n: number): C => {
   return { image: f.cover, kicker: `Fundamental ${pad2(n)}`, title: f.title, href: fundamentalUrl(n), cat: 'fundamentals' };
 };
 const other = {
-  panel: { image: 'display-panel.jpg', kicker: 'Framework', title: 'The display panel', href: '/framework.html#forum', cat: 'framework' },
-  process: { image: 'framework-process.jpg', kicker: 'Toolkit', title: 'The framework process', href: '/toolkit.html#process', cat: 'toolkit' },
-  guide: { image: 'guidebook-presentation.jpg', kicker: 'Framework', title: 'Presenting the guidebook', href: '/framework.html#guidebook', cat: 'framework' },
-  skin: { image: 'skin-of-building.jpg', kicker: 'Toolkit', title: 'Design approach — skin of the building', href: '/toolkit.html#design', cat: 'toolkit' },
-  forum: { image: 'forum-4.jpg', kicker: 'Framework', title: 'Public forum', href: '/framework.html#forum', cat: 'framework' },
-  team: { image: 'team-workshop.jpg', kicker: 'Framework', title: 'Developing the framework', href: '/framework.html#process', cat: 'framework' },
-  globe: { image: 'ecosystem-globe.jpg', kicker: 'Framework', title: 'Why it matters', href: '/framework.html#why', cat: 'framework' },
-  cup: { image: 'sustainability-wordcloud.jpg', kicker: 'Framework', title: 'Empty the cup', href: '/framework.html#cup', cat: 'framework' },
-  way: { image: 'way-forward.jpg', kicker: 'Toolkit', title: 'Way forward', href: '/toolkit.html#way-forward', cat: 'toolkit' },
+  panel: { image: 'display-panel.jpg', kicker: 'Framework', title: 'The display panel', href: '/framework#forum', cat: 'framework' },
+  process: { image: 'framework-process.jpg', kicker: 'Toolkit', title: 'The framework process', href: '/toolkit#process', cat: 'toolkit' },
+  guide: { image: 'guidebook-presentation.jpg', kicker: 'Framework', title: 'Presenting the guidebook', href: '/framework#guidebook', cat: 'framework' },
+  skin: { image: 'skin-of-building.jpg', kicker: 'Toolkit', title: 'Design approach — skin of the building', href: '/toolkit#design', cat: 'toolkit' },
+  forum: { image: 'forum-4.jpg', kicker: 'Framework', title: 'Public forum', href: '/framework#forum', cat: 'framework' },
+  team: { image: 'team-workshop.jpg', kicker: 'Framework', title: 'Developing the framework', href: '/framework#process', cat: 'framework' },
+  globe: { image: 'ecosystem-globe.jpg', kicker: 'Framework', title: 'Why it matters', href: '/framework#why', cat: 'framework' },
+  cup: { image: 'sustainability-wordcloud.jpg', kicker: 'Framework', title: 'Empty the cup', href: '/framework#cup', cat: 'framework' },
+  way: { image: 'way-forward.jpg', kicker: 'Toolkit', title: 'Way forward', href: '/toolkit#way-forward', cat: 'toolkit' },
 } satisfies Record<string, C>;
 const order: C[] = [fc(1), other.panel, fc(2), fc(3), other.process, fc(4), other.guide, fc(5), fc(6),
   other.skin, fc(7), other.forum, fc(8), fc(9), other.team, other.globe, other.cup, other.way];
