@@ -8,6 +8,8 @@ dist/
 .vercel/
 __pycache__/
 
-# Source material — kept locally, not published
+# Working material — kept locally, not needed to run or edit the site
+docs/
+src/assets/img/badges/*-green.png
 Forum PPT _Version 04.pdf
 Nine Fundamentals for an Eco-Sensitive Built Environment.html
