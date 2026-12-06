@@ -1,0 +1,23 @@
+{
+  "number": 3,
+  "title": "Interconnectivity of Broader Ecosystems",
+  "short": "Interconnectivity",
+  "description": "Ecosystems function as interconnected networks rather than isolated units. Architecture must strengthen these relationships and ensure that existing ecosystems are not further subjected to habitat fragmentation.",
+  "principles": [
+    "Connect existing fragmented ecosystems",
+    "Introduce new ecosystems for improved connection",
+    "Prevent the fragmentation of existing ecosystems and habitats"
+  ],
+  "cover": "f03-eco-link.jpg",
+  "lead": [
+    {
+      "image": "f03-eco-link.jpg",
+      "caption": "The Eco-Bridge in Singapore has significantly contributed to reduced roadkills (Mongabay)"
+    }
+  ],
+  "blocks": [],
+  "practice": "Singapore’s Eco-Link bridge over a highway has helped reduce roadkill.",
+  "sources": [
+    "Eco-Bridge, Singapore — image and note via Mongabay."
+  ]
+}

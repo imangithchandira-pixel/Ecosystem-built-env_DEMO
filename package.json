@@ -1,0 +1,17 @@
+{
+  "name": "eco-sensitive-built-environment",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "astro": "^7.4.14"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

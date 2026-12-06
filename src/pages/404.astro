@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { getFundamentals, fundamentalUrl } from '../lib/fundamentals';
+import { pad2 } from '../lib/images';
+
+const F = await getFundamentals();
+const picks = [F[0], F[4], F[8]];
+---
+<Base title="Page not found — Eco-Sensitive Built Environment" description="This page could not be found.">
+  <main id="content">
+    <section class="statement"><div class="wrap">
+      <h1>Page <b>not found</b></h1>
+      <p>This page has moved or never existed. Start again from the index, or visit one of the fundamentals.</p>
+    </div></section>
+    <section class="wrap others" style="padding-top:0"><h2 class="label">Fundamentals</h2>
+      <ul class="grid" style="padding-bottom:0">
+        {picks.map((o) => <Card image={o.cover} kicker={`Fundamental ${pad2(o.number)}`} title={o.title} href={fundamentalUrl(o.number)} cat="fundamentals" />)}
+      </ul>
+      <nav class="pager" aria-label="Back"><a href="/">&larr; Back to the index</a></nav>
+    </section>
+  </main>
+</Base>

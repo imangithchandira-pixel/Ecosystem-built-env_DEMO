@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import Row from '../components/Row.astro';
+import Fig from '../components/Fig.astro';
+import Card from '../components/Card.astro';
+import Img from '../components/Img.astro';
+import { getFundamentals, fundamentalUrl, type Fundamental } from '../lib/fundamentals';
+import { badgeName, pad2, YEAR } from '../lib/images';
+
+export async function getStaticPaths() {
+  const all = await getFundamentals();
+  return all.map((f) => ({ params: { n: pad2(f.number) }, props: { f, all } }));
+}
+interface Props { f: Fundamental; all: Fundamental[] }
+const { f, all } = Astro.props;
+const n = f.number;
+const at = (k: number) => all[(((n - 1 + k) % 9) + 9) % 9];
+const prev = at(-1), next = at(1);
+const others = [at(1), at(2), at(3)];
+---
+<Base title={`${pad2(n)} ${f.title} — Eco-Sensitive Built Environment`} description={f.description} shareImage={f.cover}>
+  <main id="content">
+    <section class="feature"><div class="wrap">
+      <div class="meta"><span>Fundamental {pad2(n)} / 09</span><span>Sri Lanka, {YEAR}</span></div>
+      <div class="feature-grid">
+        <div><h1 class="title">{f.title}</h1>
+          <p class="lede">{f.description}</p></div>
+        <Img class="badge" name={badgeName(n)} alt={`Fundamental ${pad2(n)} badge`} sizes="(max-width:720px) 96px, 210px" lazy={false} />
+      </div>
+    </div></section>
+    <div class="wrap">
+      <Row items={f.lead} lazy={false} priority />
+      <section class="cols">
+        <h2 class="label"><span class="n">{pad2(f.principles.length)}</span>Principles</h2>
+        <ol class="principles">{f.principles.map((p) => <li>{p}</li>)}</ol>
+      </section>
+
+      {f.blocks.map((b) => (
+        <section class="block">
+          {b.aside ? (
+            <div class="split" style="border-top:0;padding-top:0">
+              <div class="prose"><h3>{b.heading}</h3><p>{b.text}</p></div>
+              <Fig image={b.aside.image} caption={b.aside.caption} sizes="(max-width:720px) 100vw, 50vw" />
+            </div>
+          ) : (
+            <div class="block-head"><h2>{b.heading}</h2><p>{b.text}</p></div>
+          )}
+          {b.rows.map((r) => <Row items={r} />)}
+        </section>
+      ))}
+
+      {f.cascade && (
+        <section class="cols">
+          <div><h2 class="label">Be mindful of cascading impacts</h2>
+            <p style="margin:.6em 0 0;max-width:24ch">Example: building construction in a forested area.</p></div>
+          <ol class="cascade">
+            {f.cascade.map((c) => <li><b>{c.stage}</b><span set:html={c.text} /></li>)}
+          </ol>
+        </section>
+      )}
+
+      {f.practice && (
+        <aside class="note"><h2 class="label">In practice</h2><p>{f.practice}</p></aside>
+      )}
+
+      {f.sources && (
+        <details class="more"><summary>Sources &amp; credits</summary>
+          <div class="sources">{f.sources.map((s) => <p set:html={s} />)}</div>
+        </details>
+      )}
+
+      <section class="others"><h2 class="label">Other fundamentals</h2>
+        <ul class="grid" style="padding-bottom:0">
+          {others.map((o) => <Card image={o.cover} kicker={`Fundamental ${pad2(o.number)}`} title={o.title} href={fundamentalUrl(o.number)} cat="fundamentals" />)}
+        </ul>
+        <nav class="pager" aria-label="Fundamentals">
+          <a href={fundamentalUrl(prev.number)}>&larr; {pad2(prev.number)} {prev.short}</a>
+          <a href={fundamentalUrl(next.number)}>{pad2(next.number)} {next.short} &rarr;</a>
+        </nav>
+      </section>
+    </div>
+  </main>
+</Base>

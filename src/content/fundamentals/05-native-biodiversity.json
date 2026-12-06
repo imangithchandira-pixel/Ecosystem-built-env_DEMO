@@ -1,0 +1,76 @@
+{
+  "number": 5,
+  "title": "Embrace and Retain Native and Local Biodiversity",
+  "short": "Native biodiversity",
+  "description": "Native biodiversity forms the backbone of resilient ecosystems and cultural identity.",
+  "principles": [
+    "Protect native and endemic species",
+    "Introduce natives and endemics",
+    "Replace introduced or invasive species with native species"
+  ],
+  "cover": "f05-water-garden.jpg",
+  "lead": [
+    {
+      "image": "f05-water-garden.jpg",
+      "caption": "Water gardens in Sigiriya, Sri Lanka, by Channa Daswatte"
+    }
+  ],
+  "blocks": [
+    {
+      "heading": "Keeping mature trees",
+      "text": "Existing trees are retained and protected, with the ground around their trunks left open.",
+      "rows": [
+        [
+          {
+            "image": "f05-tree-well-1.jpg",
+            "caption": "Building a stone tree well around a mature trunk"
+          },
+          {
+            "image": "f05-tree-well-2.jpg",
+            "caption": "The finished tree well"
+          }
+        ]
+      ]
+    },
+    {
+      "heading": "Letting the ground breathe",
+      "text": "Permeable grass pavers keep soil, roots and water connected beneath paths and paving.",
+      "rows": [
+        [
+          {
+            "image": "f05-paver-path.jpg",
+            "caption": "A grass-paver path"
+          },
+          {
+            "image": "f05-paver-1.jpg",
+            "caption": "Permeable pavers around a tree"
+          },
+          {
+            "image": "f05-paver-2.jpg",
+            "caption": "Open-cell pavers"
+          }
+        ]
+      ]
+    },
+    {
+      "heading": "Restoring water",
+      "text": "A pond, edged in stone, is given back to plant life.",
+      "rows": [
+        [
+          {
+            "image": "f05-pond-before.jpg",
+            "caption": "The pond edge during works"
+          },
+          {
+            "image": "f05-pond-after.jpg",
+            "caption": "Vegetation returning around the pond"
+          }
+        ]
+      ]
+    }
+  ],
+  "practice": "Retaining mature trees with stone tree-wells, and permeable grass pavers around trunks.",
+  "sources": [
+    "<a href=\"https://www.architecturaldigest.in/story/inside-the-splendid-water-gardens-of-sigiriya-in-sri-lanka-channa-daswatte/\" rel=\"noopener\" target=\"_blank\">Inside the splendid water gardens of Sigiriya — Architectural Digest India</a>"
+  ]
+}

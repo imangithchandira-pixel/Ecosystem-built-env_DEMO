@@ -1,0 +1,10 @@
+---
+import Img from './Img.astro';
+
+interface Props { image: string; caption: string; sizes?: string; lazy?: boolean; priority?: boolean; style?: string }
+const { image, caption, sizes = '100vw', lazy = true, priority = false, style } = Astro.props;
+---
+<figure style={style}>
+  <Img name={image} alt={caption} sizes={sizes} lazy={lazy} priority={priority} full />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

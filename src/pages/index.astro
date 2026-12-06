@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Img from '../components/Img.astro';
+import { getFundamentals, fundamentalUrl } from '../lib/fundamentals';
+import { pad2 } from '../lib/images';
+
+const F = await getFundamentals();
+type C = { image: string; kicker: string; title: string; href: string; cat: string };
+const fc = (n: number): C => {
+  const f = F[n - 1];
+  return { image: f.cover, kicker: `Fundamental ${pad2(n)}`, title: f.title, href: fundamentalUrl(n), cat: 'fundamentals' };
+};
+const other = {
+  panel: { image: 'display-panel.jpg', kicker: 'Framework', title: 'The display panel', href: '/framework.html#forum', cat: 'framework' },
+  process: { image: 'framework-process.jpg', kicker: 'Toolkit', title: 'The framework process', href: '/toolkit.html#process', cat: 'toolkit' },
+  guide: { image: 'guidebook-presentation.jpg', kicker: 'Framework', title: 'Presenting the guidebook', href: '/framework.html#guidebook', cat: 'framework' },
+  skin: { image: 'skin-of-building.jpg', kicker: 'Toolkit', title: 'Design approach — skin of the building', href: '/toolkit.html#design', cat: 'toolkit' },
+  forum: { image: 'forum-4.jpg', kicker: 'Framework', title: 'Public forum', href: '/framework.html#forum', cat: 'framework' },
+  team: { image: 'team-workshop.jpg', kicker: 'Framework', title: 'Developing the framework', href: '/framework.html#process', cat: 'framework' },
+  globe: { image: 'ecosystem-globe.jpg', kicker: 'Framework', title: 'Why it matters', href: '/framework.html#why', cat: 'framework' },
+  cup: { image: 'sustainability-wordcloud.jpg', kicker: 'Framework', title: 'Empty the cup', href: '/framework.html#cup', cat: 'framework' },
+  way: { image: 'way-forward.jpg', kicker: 'Toolkit', title: 'Way forward', href: '/toolkit.html#way-forward', cat: 'toolkit' },
+} satisfies Record<string, C>;
+const order: C[] = [fc(1), other.panel, fc(2), fc(3), other.process, fc(4), other.guide, fc(5), fc(6),
+  other.skin, fc(7), other.forum, fc(8), fc(9), other.team, other.globe, other.cup, other.way];
+---
+<Base title="Eco-Sensitive Built Environment — Sri Lanka"
+  description="A framework of nine fundamentals for an eco-sensitive built environment in Sri Lanka." current="home">
+  <main id="content">
+    <section class="statement"><div class="wrap">
+      <h1>A framework for an <b><span class="nowrap">eco-sensitive</span> built environment</b> in Sri Lanka</h1>
+      <p>Nine fundamentals and their principles for architects and allied professionals, by the Wildlife and Nature Protection Society, the Sri Lanka Institute of Architects and Neem Team.</p>
+      <div class="partners">
+        <Img name="logo-wnps.png" alt="Wildlife and Nature Protection Society" sizes="60px" lazy={false} />
+        <Img name="logo-slia.png" class="wide" alt="Sri Lanka Institute of Architects" sizes="140px" lazy={false} />
+        <Img name="logo-neem-team.png" alt="Neem Team" sizes="60px" lazy={false} />
+      </div>
+    </div></section>
+    <section class="wrap" id="fundamentals" aria-label="Index">
+      <div class="tabs" role="group" aria-label="Filter">
+        <button type="button" data-filter="all" aria-pressed="true">Selection</button>
+        <button type="button" data-filter="fundamentals" aria-pressed="false">Fundamentals</button>
+        <button type="button" data-filter="framework" aria-pressed="false">Framework</button>
+        <button type="button" data-filter="toolkit" aria-pressed="false">Toolkit</button>
+      </div>
+      <ul class="grid">
+        {order.map((c, i) => <Card {...c} lazy={i >= 3} />)}
+      </ul>
+    </section>
+  </main>
+</Base>

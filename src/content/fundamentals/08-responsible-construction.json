@@ -1,0 +1,67 @@
+{
+  "number": 8,
+  "title": "Mindful and Responsible Construction",
+  "short": "Responsible construction",
+  "description": "Ethics extend beyond design intent into construction practice.",
+  "principles": [
+    "Limit construction footprint",
+    "Plan construction space at design stage",
+    "Execute and manage construction with care"
+  ],
+  "cover": "f08-tree-fence-1.jpg",
+  "lead": [
+    {
+      "image": "f08-tree-fence-1.jpg",
+      "caption": "Tree protection fencing around mature trees"
+    },
+    {
+      "image": "f08-tree-fence-2.jpg",
+      "caption": "“Keep out — tree protection area”"
+    }
+  ],
+  "blocks": [
+    {
+      "heading": "Building in forested ground",
+      "text": "Every site decision — access, excavation, storage, temporary shelter — leaves a mark on the land around it.",
+      "rows": [
+        [
+          {
+            "image": "f08-site-clearing.jpg",
+            "caption": "Site clearing on a forested slope"
+          },
+          {
+            "image": "f08-site-excavation.jpg",
+            "caption": "Excavation"
+          }
+        ],
+        [
+          {
+            "image": "f08-site-frame.jpg",
+            "caption": "A structure rising among trees"
+          },
+          {
+            "image": "f08-site-hut.jpg",
+            "caption": "A temporary site building"
+          }
+        ]
+      ]
+    },
+    {
+      "heading": "Plan construction space at design stage",
+      "text": "Cranes, access, storage, site offices and protected zones are drawn up before work begins.",
+      "rows": [
+        [
+          {
+            "image": "f08-site-model.jpg",
+            "caption": "Construction site layout, modelled"
+          },
+          {
+            "image": "f08-site-plan.jpg",
+            "caption": "Example site plan"
+          }
+        ]
+      ]
+    }
+  ],
+  "practice": "Fence off tree protection areas and plan the site layout before work begins."
+}

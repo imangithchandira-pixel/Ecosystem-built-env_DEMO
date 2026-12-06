@@ -1,0 +1,53 @@
+{
+  "number": 2,
+  "title": "Freedom to Continue Natural Movement",
+  "short": "Natural movement",
+  "description": "The movement of wildlife and natural flows is essential for feeding, breeding, migration, and genetic diversity. Architecture must avoid becoming a barrier to these fundamental life processes.",
+  "principles": [
+    "Avoid blocking existing pathways",
+    "Replace blocked pathways",
+    "Consider flight paths and waterways"
+  ],
+  "cover": "f02-hedgehog-highway.jpg",
+  "lead": [
+    {
+      "image": "f02-hedgehog-highway.jpg",
+      "caption": "A “hedgehog highway”: a small opening in a garden fence keeps a route open"
+    }
+  ],
+  "blocks": [
+    {
+      "heading": "When walls divide",
+      "text": "Long, solid boundary walls cut straight across the routes animals use every day.",
+      "rows": [
+        [
+          {
+            "image": "f02-boundary-wall-1.jpg",
+            "caption": "A continuous solid boundary wall"
+          },
+          {
+            "image": "f02-boundary-wall-2.jpg",
+            "caption": "No way through for small animals"
+          }
+        ]
+      ]
+    },
+    {
+      "heading": "A wall with openings",
+      "text": "A 10′ × 8′ boundary wall that lets life through: blocks with smaller holes (Ø10/20/30 mm), clay cups (Ø75/100/125 mm) and openings on the wall (Ø150/200/250 mm) at selected locations.",
+      "aside": {
+        "image": "f02-wall-block.jpg",
+        "caption": "Block with small holes, set into a brick wall"
+      },
+      "rows": [
+        [
+          {
+            "image": "f02-wall-openings-drawing.png",
+            "caption": "Elevation: blocks with smaller holes, clay cups and openings on the wall"
+          }
+        ]
+      ]
+    }
+  ],
+  "practice": "Boundary walls with openings (150–250 mm), clay cups and small-hole blocks let small animals and insects pass and nest."
+}

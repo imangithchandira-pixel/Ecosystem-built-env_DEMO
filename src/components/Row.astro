@@ -1,0 +1,50 @@
+---
+// Justified gallery row: equal heights, widths ∝ aspect ratio, never upscaled past source pixels.
+// On phones the same images regroup into smaller justified rows (see .sub in the CSS).
+import Fig from './Fig.astro';
+import { img } from '../lib/images';
+
+type Item = { image: string; caption: string };
+interface Props { items: Item[]; lazy?: boolean; priority?: boolean }
+const { items, lazy = true, priority = false } = Astro.props;
+
+const GAP = 16;
+const dims = items.map((it) => img(it.image));
+const ars = dims.map((d) => d.width / d.height);
+const total = ars.reduce((a, b) => a + b, 0);
+const maxw = Math.min(...dims.map((d) => d.height)) * total + GAP * (items.length - 1);
+const deskW = Math.min(maxw, 1376);
+
+/** Group images for phones: side by side while each stays readable, else a new line. */
+function mobileChunks(ars: number[], width = 290, gap = 10, minW = 100, minH = 100) {
+  const chunks: number[][] = [];
+  let cur: number[] = [];
+  ars.forEach((_, i) => {
+    const trial = [...cur, i];
+    const tot = trial.reduce((s, j) => s + ars[j], 0);
+    const avail = width - gap * (trial.length - 1);
+    const ok = trial.length <= 3 && avail / tot >= minH && trial.every((j) => (avail * ars[j]) / tot >= minW);
+    if (ok || !cur.length) cur = trial;
+    else { chunks.push(cur); cur = [i]; }
+  });
+  chunks.push(cur);
+  return chunks;
+}
+
+const chunks = mobileChunks(ars).map((chunk) => {
+  const ctot = chunk.reduce((s, j) => s + ars[j], 0);
+  return chunk.map((j) => ({
+    ...items[j],
+    flex: `flex:${ars[j].toFixed(4)} 1 0%`,
+    sizes: `(max-width:720px) ${Math.max(30, Math.round((100 * ars[j]) / ctot))}vw, ${Math.round((deskW * ars[j]) / total)}px`,
+  }));
+});
+const cap = `max-width:min(${Math.floor(maxw)}px, calc(78vh * ${total.toFixed(4)} + ${GAP * (items.length - 1)}px))`;
+---
+<div class="row" style={cap}>
+  {chunks.map((chunk) => (
+    <div class="sub">
+      {chunk.map((it) => <Fig image={it.image} caption={it.caption} sizes={it.sizes} lazy={lazy} priority={priority} style={it.flex} />)}
+    </div>
+  ))}
+</div>
