@@ -1,0 +1,20 @@
+{
+  "number": 9,
+  "title": "Commitment to Continuous Accountability",
+  "short": "Accountability",
+  "description": "Ethical responsibility does not end at project completion.",
+  "principles": [
+    "Collect site data and evaluate it",
+    "Follow maintenance instructions",
+    "Plan for refuse and demolition"
+  ],
+  "cover": "f09-verandah.jpg",
+  "lead": [
+    {
+      "image": "f09-verandah.jpg",
+      "caption": "A building lived in, and looked after"
+    }
+  ],
+  "blocks": [],
+  "practice": "Toolkits include a data collection sheet, evaluation sheet, construction site instructions, example site plan and maintenance instructions."
+}
