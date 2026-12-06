@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import { getImage } from 'astro:assets';
+import Masthead from '../components/Masthead.astro';
+import { img, YEAR } from '../lib/images';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: 'home' | 'framework' | 'toolkit';
+  /** Image (from src/assets/img) used when the page is shared on social media. */
+  shareImage?: string;
+}
+const { title, description, current, shareImage = 'f05-water-garden.jpg' } = Astro.props;
+const og = await getImage({ src: img(shareImage), width: 1200, format: 'jpg', quality: 80 });
+const ogUrl = new URL(og.src, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#154734" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Eco-Sensitive Built Environment — Sri Lanka" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body id="top">
+    <a class="skip" href="#content">Skip to content</a>
+    <Masthead current={current} />
+    <slot />
+    <footer>
+      <div class="wrap">
+        <ul><li><a href="/framework.html">Framework</a></li><li><a href="/#fundamentals">Fundamentals</a></li><li><a href="/toolkit.html">Toolkit</a></li></ul>
+        <ul><li>WNPS</li><li>SLIA</li><li>Neem Team</li></ul>
+        <ul><li><a href="#top">Back to top</a></li></ul>
+        <p class="fine">A framework for an eco-sensitive built environment in Sri Lanka — a collaboration between the Wildlife and Nature Protection Society, the Sri Lanka Institute of Architects and Neem Team. {YEAR}.</p>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/site.js';
+    </script>
+  </body>
+</html>

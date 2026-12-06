@@ -1,0 +1,16 @@
+---
+import Img from './Img.astro';
+import { FOCUS } from '../lib/images';
+
+interface Props { image: string; kicker: string; title: string; href: string; cat: string; lazy?: boolean }
+const { image, kicker, title, href, cat, lazy = true } = Astro.props;
+---
+<li data-cat={cat}>
+  <a class="card" href={href} aria-label={`${kicker}: ${title}`}>
+    <div class="frame">
+      <Img name={image} alt="" lazy={lazy} blend={false} sizes="(max-width:720px) 100vw, (max-width:1000px) 50vw, 460px"
+        style={FOCUS[image] ? `object-position:${FOCUS[image]}` : undefined} />
+    </div>
+    <div class="banner"><small>{kicker}</small>{title}</div>
+  </a>
+</li>
