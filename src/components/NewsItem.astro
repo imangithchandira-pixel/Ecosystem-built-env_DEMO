@@ -1,0 +1,21 @@
+---
+import Img from './Img.astro';
+import { monthLabel, type NewsItem } from '../lib/news';
+
+interface Props { item: NewsItem; level?: 'h2' | 'h3'; sizes: string }
+const { item, level: H = 'h3', sizes } = Astro.props;
+const { date, kicker, title, text, image, link } = item;
+---
+<article class="news-item">
+  {image && (
+    <div class="news-pic">
+      <Img name={image} alt="" blend={false} sizes={sizes} />
+    </div>
+  )}
+  <div class="news-body">
+    <p class="news-meta">{date && <time datetime={date}>{monthLabel(date)}</time>}<span>{kicker}</span></p>
+    <H class="news-title">{link ? <a href={link.href}>{title}</a> : title}</H>
+    <p class="news-text">{text}</p>
+    {link && <a class="more" href={link.href} aria-hidden="true" tabindex="-1">{link.label} &rarr;</a>}
+  </div>
+</article>

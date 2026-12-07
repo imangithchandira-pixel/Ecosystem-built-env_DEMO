@@ -1,5 +1,5 @@
 ---
-interface Props { current?: 'home' | 'framework' | 'toolkit' }
+interface Props { current?: 'home' | 'framework' | 'toolkit' | 'news' }
 const { current } = Astro.props;
 const cur = (key: string) => (key === current ? 'page' : undefined);
 ---

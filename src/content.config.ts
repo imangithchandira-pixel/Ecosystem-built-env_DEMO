@@ -31,4 +31,18 @@ const fundamentals = defineCollection({
   }),
 });
 
-export const collections = { fundamentals };
+// News: one file per item. Files are shown highest number first (05-… above 04-…).
+const news = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/news' }),
+  schema: z.object({
+    // Month the news is about, as YYYY-MM (shown as "Feb 2026"). Leave out if unknown.
+    date: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'date must look like 2026-02').optional(),
+    kicker: z.string(),
+    title: z.string(),
+    text: z.string(),
+    image: z.string().optional(),
+    link: z.object({ href: z.string(), label: z.string() }).optional(),
+  }),
+});
+
+export const collections = { fundamentals, news };
