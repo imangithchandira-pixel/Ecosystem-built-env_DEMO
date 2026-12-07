@@ -28,7 +28,8 @@ export const FOCUS: Record<string, string> = {
 };
 
 /** Responsive widths: smaller copies for phones/tablets; the source width is always the largest. */
-const STEPS = [480, 800, 1200];
+// 320 serves the small side-by-side pictures in phone galleries and the three-up "other fundamentals".
+const STEPS = [320, 480, 800, 1200];
 export const widthsFor = (meta: ImageMetadata) => [...STEPS.filter((w) => meta.width > w * 1.15), meta.width];
 
 /** Encoder quality. AVIF ~60 matches the old JPEG q84 copies by eye at a fraction of the size. */
