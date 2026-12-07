@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsItem from '../components/NewsItem.astro';
+import { getNews } from '../lib/news';
+
+const news = await getNews();
+---
+<Base title="News — Eco-Sensitive Built Environment"
+  description="Launches, events and what comes next for the framework for an eco-sensitive built environment in Sri Lanka."
+  current="news" shareImage="forum-1.jpg">
+  <main id="content">
+    <section class="feature"><div class="wrap">
+      <div class="meta"><span>News &amp; updates</span><span>WNPS · SLIA · Neem Team</span></div>
+      <h1 class="title">News</h1>
+      <p class="lede">Launches, events and what comes next for the framework.</p>
+    </div></section>
+
+    <div class="wrap news-page">
+      {news.map((n) => <NewsItem item={n} level="h2" sizes="(max-width:720px) 38vw, (max-width:1440px) 32vw, 460px" />)}
+    </div>
+  </main>
+</Base>

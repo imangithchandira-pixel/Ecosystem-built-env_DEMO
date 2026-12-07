@@ -8,7 +8,7 @@ import { img, YEAR } from '../lib/images';
 interface Props {
   title: string;
   description: string;
-  current?: 'home' | 'framework' | 'toolkit';
+  current?: 'home' | 'framework' | 'toolkit' | 'news';
   /** Image (from src/assets/img) used when the page is shared on social media. */
   shareImage?: string;
 }
@@ -39,7 +39,7 @@ const ogUrl = new URL(og.src, Astro.site).href;
     <slot />
     <footer>
       <div class="wrap">
-        <ul><li><a href="/framework">Framework</a></li><li><a href="/#fundamentals">Fundamentals</a></li><li><a href="/toolkit">Toolkit</a></li></ul>
+        <ul><li><a href="/framework">Framework</a></li><li><a href="/#fundamentals">Fundamentals</a></li><li><a href="/toolkit">Toolkit</a></li><li><a href="/news">News</a></li></ul>
         <ul><li>WNPS</li><li>SLIA</li><li>Neem Team</li></ul>
         <ul><li><a href="#top">Back to top</a></li></ul>
         <p class="fine">A framework for an eco-sensitive built environment in Sri Lanka — a collaboration between the Wildlife and Nature Protection Society, the Sri Lanka Institute of Architects and Neem Team. {YEAR}.</p>

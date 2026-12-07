@@ -19,9 +19,23 @@ npm run build     # build the site into dist/
 | To change | Edit |
 |---|---|
 | A fundamental's text, principles, captions or photos | `src/content/fundamentals/NN-*.json` (one file per fundamental) |
-| The home, framework, toolkit or 404 page | `src/pages/*.astro` |
+| News | `src/content/news/NN-*.json` (one file per item; the highest number shows first, and the newest three also appear on the home page) |
+| The home, framework, toolkit, news or 404 page | `src/pages/*.astro` |
 | Colours, fonts, layout | `src/styles/global.css` |
 | Add a photo | Put it in `src/assets/img/` and use its file name in the JSON or page |
+
+A news item looks like this (`date` and `image` and `link` can be left out):
+
+```json
+{
+  "date": "2027-02",
+  "kicker": "Event",
+  "title": "Headline",
+  "text": "One or two sentences.",
+  "image": "forum-1.jpg",
+  "link": { "href": "/framework#forum", "label": "Read more" }
+}
+```
 
 Each gallery row in a fundamental's JSON (`blocks[].rows`) is one line of photos shown side by side. If a photo is missing or a field is mistyped, the build stops with an error that names it, so a broken page never goes live.
 

@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
+import NewsItem from '../components/NewsItem.astro';
+import { getNews } from '../lib/news';
 import Img from '../components/Img.astro';
 import { getFundamentals, fundamentalUrl } from '../lib/fundamentals';
 import { pad2 } from '../lib/images';
@@ -24,6 +26,7 @@ const other = {
 } satisfies Record<string, C>;
 const order: C[] = [fc(1), other.panel, fc(2), fc(3), other.process, fc(4), other.guide, fc(5), fc(6),
   other.skin, fc(7), other.forum, fc(8), fc(9), other.team, other.globe, other.cup, other.way];
+const latestNews = (await getNews()).slice(0, 3);
 ---
 <Base title="Eco-Sensitive Built Environment — Sri Lanka"
   description="A framework of nine fundamentals for an eco-sensitive built environment in Sri Lanka." current="home">
@@ -44,9 +47,15 @@ const order: C[] = [fc(1), other.panel, fc(2), fc(3), other.process, fc(4), othe
         <button type="button" data-filter="framework" aria-pressed="false">Framework</button>
         <button type="button" data-filter="toolkit" aria-pressed="false">Toolkit</button>
       </div>
-      <ul class="grid">
+      <ul class="grid" style="padding-bottom:clamp(48px, 6vw, 90px)">
         {order.map((c, i) => <Card {...c} lazy={i >= 3} priority={i === 0} />)}
       </ul>
+    </section>
+    <section class="wrap news" id="news" aria-labelledby="news-heading">
+      <div class="news-head"><h2 class="label" id="news-heading">News</h2><a href="/news">All news &rarr;</a></div>
+      <div class="news-list">
+        {latestNews.map((n) => <NewsItem item={n} sizes="(max-width:720px) 38vw, (max-width:1440px) 32vw, 460px" />)}
+      </div>
     </section>
   </main>
 </Base>
