@@ -45,7 +45,7 @@ const order: C[] = [fc(1), other.panel, fc(2), fc(3), other.process, fc(4), othe
         <button type="button" data-filter="toolkit" aria-pressed="false">Toolkit</button>
       </div>
       <ul class="grid">
-        {order.map((c, i) => <Card {...c} lazy={i >= 3} />)}
+        {order.map((c, i) => <Card {...c} lazy={i >= 3} priority={i === 0} />)}
       </ul>
     </section>
   </main>

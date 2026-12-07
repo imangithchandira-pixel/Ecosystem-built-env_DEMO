@@ -1,4 +1,12 @@
 // Category tabs on the index + a full-resolution lightbox for every gallery image.
+import { prefetch } from 'astro:prefetch';
+
+// Phones have no hover, so start loading a page as soon as a finger touches its link.
+document.addEventListener('touchstart', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="/"]');
+  if (a) prefetch(a.href);
+}, { passive: true });
+
 (function () {
   // --- Tabs -------------------------------------------------------------
   var tabs = document.querySelectorAll('.tabs button');

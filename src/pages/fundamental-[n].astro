@@ -71,7 +71,7 @@ const others = [at(1), at(2), at(3)];
 
       <section class="others"><h2 class="label">Other fundamentals</h2>
         <ul class="grid" style="padding-bottom:0">
-          {others.map((o) => <Card image={o.cover} kicker={`Fundamental ${pad2(o.number)}`} title={o.title} href={fundamentalUrl(o.number)} cat="fundamentals" />)}
+          {others.map((o) => <Card image={o.cover} kicker={`Fundamental ${pad2(o.number)}`} title={o.title} href={fundamentalUrl(o.number)} cat="fundamentals" sizes="(max-width:1000px) 33vw, 460px" />)}
         </ul>
         <nav class="pager" aria-label="Fundamentals">
           <a href={fundamentalUrl(prev.number)}>&larr; {pad2(prev.number)} {prev.short}</a>

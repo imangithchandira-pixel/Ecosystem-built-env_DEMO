@@ -1,6 +1,6 @@
 ---
 // Justified gallery row: equal heights, widths ∝ aspect ratio, never upscaled past source pixels.
-// On phones the same images regroup into smaller justified rows (see .sub in the CSS).
+// On phones the row stays whole unless a picture would get too small; then it splits into shorter justified rows (.sub).
 import Fig from './Fig.astro';
 import { img } from '../lib/images';
 
@@ -16,14 +16,15 @@ const maxw = Math.min(...dims.map((d) => d.height)) * total + GAP * (items.lengt
 const deskW = Math.min(maxw, 1376);
 
 /** Group images for phones: side by side while each stays readable, else a new line. */
-function mobileChunks(ars: number[], width = 290, gap = 10, minW = 100, minH = 100) {
+// width: a typical phone's content width (390px screen minus margins).
+function mobileChunks(ars: number[], width = 358, gap = 10, minW = 72, minH = 76) {
   const chunks: number[][] = [];
   let cur: number[] = [];
   ars.forEach((_, i) => {
     const trial = [...cur, i];
     const tot = trial.reduce((s, j) => s + ars[j], 0);
     const avail = width - gap * (trial.length - 1);
-    const ok = trial.length <= 3 && avail / tot >= minH && trial.every((j) => (avail * ars[j]) / tot >= minW);
+    const ok = trial.length <= 4 && avail / tot >= minH && trial.every((j) => (avail * ars[j]) / tot >= minW);
     if (ok || !cur.length) cur = trial;
     else { chunks.push(cur); cur = [i]; }
   });
@@ -36,7 +37,7 @@ const chunks = mobileChunks(ars).map((chunk) => {
   return chunk.map((j) => ({
     ...items[j],
     flex: `flex:${ars[j].toFixed(4)} 1 0%`,
-    sizes: `(max-width:720px) ${Math.max(30, Math.round((100 * ars[j]) / ctot))}vw, ${Math.round((deskW * ars[j]) / total)}px`,
+    sizes: `(max-width:720px) ${Math.max(25, Math.round((100 * ars[j]) / ctot))}vw, ${Math.round((deskW * ars[j]) / total)}px`,
   }));
 });
 const cap = `max-width:min(${Math.floor(maxw)}px, calc(78vh * ${total.toFixed(4)} + ${GAP * (items.length - 1)}px))`;

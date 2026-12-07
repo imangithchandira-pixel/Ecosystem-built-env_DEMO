@@ -215,6 +215,7 @@ mark { background: none; color: var(--leaf); font-weight: 700; }
 /* ---------- Pager / other fundamentals --------------------------------- */
 .others { padding: clamp(48px, 6vw, 90px) 0 0; }
 .others .label { margin-bottom: 18px; }
+.others .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pager { display: flex; justify-content: space-between; gap: 1rem; padding: 26px 0 0; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 15px; }
 .pager a:hover { color: var(--leaf); }
 
@@ -239,7 +240,8 @@ footer ul:last-of-type { justify-content: flex-end; }
 .lightbox .next { right: 6px; top: 50%; transform: translateY(-50%); font-size: 28px; }
 
 /* ---------- Motion ----------------------------------------------------- */
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* Pictures glide up as the page appears. No fade: a fade from transparent would hold back the first paint of the main image. */
+@keyframes rise { from { transform: translateY(10px); } to { transform: none; } }
 .grid li, .row figure, .split figure { animation: rise .7s cubic-bezier(.2,.7,.2,1) backwards; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -251,64 +253,75 @@ footer ul:last-of-type { justify-content: flex-end; }
   .tasks { grid-template-columns: repeat(2, 1fr); }
   .badges { grid-template-columns: repeat(2, 1fr); }
 }
+/* Phones and small tablets keep the desktop composition, scaled down:
+   one-line masthead and tabs, a multi-column index, badge beside the title,
+   justified gallery rows, a three-up "other fundamentals" row and a one-row footer. */
 @media (max-width: 720px) {
   body { font-size: 16px; }
-  .grid { grid-template-columns: 1fr; gap: 28px; }
   .cols, .note, .block-head, .split, .cascade li { grid-template-columns: 1fr; }
   .cols { gap: 18px; }
-  .feature-grid { grid-template-columns: 1fr; }
-  .feature-grid .badge { order: -1; width: 96px; }
   .globe { grid-template-columns: 1fr 1fr; }
   .globe figure { grid-column: 1 / -1; grid-row: 1; }
   .globe ul:first-child { text-align: left; }
   .tasks, .badges { grid-template-columns: 1fr; }
   .tasks li { min-height: 0; }
-  footer .wrap { grid-template-columns: 1fr; gap: 6px; }
-  footer ul:last-of-type { justify-content: flex-start; }
   .partners img { height: 44px; }
   .partners img.wide { height: 40px; }
 
-  /* galleries regroup into small justified rows */
+  /* masthead: the same three words in one row, condensed to fit, with room to tap */
+  .masthead { padding-top: 2px; }
+  .masthead a { font-size: 4.5vw; font-stretch: 76%; padding: 12px 0; }
+  .masthead a.brand { letter-spacing: .07em; }
+
+  /* category tabs stay on one line */
+  .tabs { flex-wrap: nowrap; gap: 0 clamp(12px, 4vw, 22px); }
+  .tabs button { font-size: 13.5px; font-stretch: 85%; padding: 10px 0 8px; }
+
+  /* index: two columns, caption under each picture (no hover on phones) */
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .card { overflow: visible; }
+  .card .banner { position: static; transform: none; background: none; color: var(--ink); padding: 8px 0 0; font-size: 12.5px; line-height: 1.25; }
+  .card .banner small { color: var(--leaf); font-size: 10.5px; margin-bottom: 2px; }
+
+  /* fundamental head: badge stays beside the title */
+  .feature-grid { grid-template-columns: minmax(0, 1fr) auto; gap: 14px; }
+  .feature-grid .badge { width: 72px; }
+
+  /* galleries: justified rows like desktop (regrouped only when a picture would get too small) */
   .row { display: block; margin-bottom: 0; }
   .row .sub { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 18px; }
-  figcaption { font-size: 11.5px; margin-top: 7px; }
+  figcaption { font-size: 11px; margin-top: 6px; }
 
   /* headings: condensed so long words never overflow */
-  .title { font-size: clamp(26px, 8.4vw, 44px); letter-spacing: .02em; font-stretch: 80%; overflow-wrap: break-word; }
+  .title { font-size: clamp(26px, 7.6vw, 44px); letter-spacing: .02em; font-stretch: 78%; overflow-wrap: break-word; }
   .statement h1 { font-stretch: 80%; letter-spacing: .05em; }
   .quote { font-stretch: 80%; letter-spacing: .03em; }
   .lede { font-size: 18px; }
   .principles li, .list-big li { grid-template-columns: 2.4rem 1fr; }
   .meta { font-size: 13px; }
-
-  /* comfortable tap targets */
-  .tabs { gap: 0 22px; }
-  .tabs button { padding: 10px 0 8px; }
-  footer li a { display: inline-block; padding: 9px 0; }
-  .pager { flex-wrap: wrap; }
-  .pager a { padding: 10px 0; }
   .badges a { padding: 12px; }
 
-  /* other fundamentals: swipeable strip */
-  .others .grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; gap: 14px;
-    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
-    margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) 6px; scroll-padding: 0 var(--pad); scrollbar-width: none; }
-  .others .grid::-webkit-scrollbar { display: none; }
-  .others .grid li { scroll-snap-align: start; }
+  /* other fundamentals: three side by side, as on desktop */
+  .others .grid { gap: 10px; }
+  .others .card .banner { font-size: 11.5px; font-stretch: 80%; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+  .others .card .banner small { font-size: 10px; letter-spacing: .04em; }
+
+  /* pager: previous left, next right, one line */
+  .pager { font-size: 12.5px; letter-spacing: .03em; font-stretch: 85%; }
+  .pager a { padding: 10px 0; max-width: 49%; }
+
+  /* footer: the three links on one row, partners left and back to top right below */
+  footer .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; }
+  footer ul { gap: 0 18px; }
+  footer li { font-size: 13px; }
+  footer li a { display: inline-block; padding: 9px 0; }
+  footer ul:nth-of-type(1) { grid-column: 1 / -1; }
+  footer ul:nth-of-type(2) { color: rgba(21,71,52,.75); align-items: center; }
+  footer .fine { margin-top: 10px; }
 
   /* lightbox controls move below the image */
   .lightbox { padding: 52px 10px 70px; }
   .lightbox .prev, .lightbox .next { top: auto; bottom: 12px; transform: none; padding: 12px 22px; }
-}
-
-/* Phones: brand on its own line, side links underneath (still the same three words) */
-@media (max-width: 560px) {
-  .masthead { padding-top: 10px; border-bottom: 1px solid var(--line); }
-  .masthead nav { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "brand brand" "l r"; gap: 0; }
-  .masthead a.brand { grid-area: brand; font-size: 10vw; letter-spacing: .06em; text-align: center; font-stretch: 92%; padding: 6px 0 2px; }
-  .masthead a.side { font-size: 15px; letter-spacing: .08em; padding: 12px 0; }
-  .masthead a.side:first-child { grid-area: l; }
-  .masthead a.side:last-child { grid-area: r; justify-self: end; }
 }
 
 footer li a, .pager a, .badges a, a.card { text-decoration: none; }
